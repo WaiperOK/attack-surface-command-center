@@ -2,7 +2,7 @@ package engine
 
 import "testing"
 
-func TestAnalyzeProducesHigherScoreForRiskyInput(t *testing.T) {
+func TestRiskyInputHasHigherScore(t *testing.T) {
 	safe := Analyze(Input{Text: "internal note"})
 	risky := Analyze(Input{Text: "public admin token leaked"})
 	if risky.Score <= safe.Score {
@@ -10,8 +10,8 @@ func TestAnalyzeProducesHigherScoreForRiskyInput(t *testing.T) {
 	}
 }
 
-func TestAnalyzeCategoryInRange(t *testing.T) {
-	out := Analyze(Input{Text: "internet admin secret"})
+func TestScoreBounded(t *testing.T) {
+	out := Analyze(Input{Text: "public admin token secret internet"})
 	if out.Score < 0 || out.Score > 1 {
 		t.Fatalf("score out of range: %f", out.Score)
 	}
