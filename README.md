@@ -18,10 +18,8 @@ flowchart LR
 ## Quickstart
 
 ```bash
-make test
-make run
+go test ./...
+go run ./cmd/server
 ```
 
-API endpoint:
-
-`POST /v1/surface/analyze`
+Endpoint: `POST /v1/surface/analyze`

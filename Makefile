@@ -1,5 +1,3 @@
-.PHONY: test run
-
 test:
 	go test ./...
 

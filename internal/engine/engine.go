@@ -27,7 +27,6 @@ func Analyze(in Input) Finding {
 	if score > 1.0 {
 		score = 1.0
 	}
-
 	category := "low"
 	if score >= 0.75 {
 		category = "critical"
@@ -36,6 +35,5 @@ func Analyze(in Input) Finding {
 	} else if score >= 0.3 {
 		category = "medium"
 	}
-
 	return Finding{Category: category, Score: score, Summary: "Correlates high-signal indicators from asset telemetry to prioritize surface reduction."}
 }
